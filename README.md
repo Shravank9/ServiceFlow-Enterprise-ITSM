@@ -426,6 +426,26 @@ GitHub:
 
 ---
 
+## Application Screenshots
+
+### Login Page
+![ServiceFlow Login](Screenshots/serviceflow-login.png.png)
+
+### Admin Dashboard
+![Admin Dashboard](Screenshots/admin-dashboard.png.png)
+
+### Add New User
+![Add New User](Screenshots/add-new-user-form.png.png)
+
+### User Management
+![User Management](Screenshots/user-management-list.png.png)
+
+### Manage Tickets - Actions View
+![Manage Tickets Actions](Screenshots/manage-tickets-actions-view.png.png)
+
+### Manage Tickets - Sidebar View
+![Manage Tickets Sidebar](Screenshots/manage-tickets-sidebar-view.png.png)
+
 ## Author
 
 Developed as a Java Full Stack Development project to demonstrate enterprise-style IT support ticket management using Java web technologies.

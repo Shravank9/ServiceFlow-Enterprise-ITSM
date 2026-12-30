@@ -429,23 +429,22 @@ GitHub:
 ## Application Screenshots
 
 ### Login Page
-![ServiceFlow Login](Screenshots/serviceflow-login.png.png)
+![ServiceFlow Login](ServiceFlow%20%E2%80%93%20Enterprise%20IT%20Service%20Management%20System/Screenshots/serviceflow-login.png.png)
 
 ### Admin Dashboard
-![Admin Dashboard](Screenshots/admin-dashboard.png.png)
+![Admin Dashboard](ServiceFlow%20%E2%80%93%20Enterprise%20IT%20Service%20Management%20System/Screenshots/admin-dashboard.png.png)
 
 ### Add New User
-![Add New User](Screenshots/add-new-user-form.png.png)
+![Add New User](ServiceFlow%20%E2%80%93%20Enterprise%20IT%20Service%20Management%20System/Screenshots/add-new-user-form.png.png)
 
 ### User Management
-![User Management](Screenshots/user-management-list.png.png)
+![User Management](ServiceFlow%20%E2%80%93%20Enterprise%20IT%20Service%20Management%20System/Screenshots/user-management-list.png.png)
 
 ### Manage Tickets - Actions View
-![Manage Tickets Actions](Screenshots/manage-tickets-actions-view.png.png)
+![Manage Tickets Actions](ServiceFlow%20%E2%80%93%20Enterprise%20IT%20Service%20Management%20System/Screenshots/manage-tickets-actions-view.png.png)
 
 ### Manage Tickets - Sidebar View
-![Manage Tickets Sidebar](Screenshots/manage-tickets-sidebar-view.png.png)
-
+![Manage Tickets Sidebar](ServiceFlow%20%E2%80%93%20Enterprise%20IT%20Service%20Management%20System/Screenshots/manage-tickets-sidebar-view.png.png)
 ## Author
 
 Developed as a Java Full Stack Development project to demonstrate enterprise-style IT support ticket management using Java web technologies.

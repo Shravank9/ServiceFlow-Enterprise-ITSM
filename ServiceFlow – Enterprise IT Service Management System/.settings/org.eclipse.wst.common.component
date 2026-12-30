@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="ServiceFlow – Enterprise IT Service Management System">
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <property name="context-root" value="ServiceFlow_Enterprise_IT_Service_Management_System"/>
+        <property name="java-output-path" value="/ServiceFlow – Enterprise IT Service Management System/build/classes"/>
+    </wb-module>
+</project-modules>

@@ -1,29 +1,84 @@
 # ServiceFlow – Enterprise IT Service Management System
 
 <p align="center">
-  <strong>A Java Web Application for IT Support Ticket Management</strong>
+  <strong>A Java-Based Enterprise IT Support and Ticket Management Application</strong>
 </p>
 
 <p align="center">
   Java · Servlets · JSP · JDBC · MySQL · Bootstrap
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk" />
+  <img src="https://img.shields.io/badge/JSP-Java%20Web-blue" />
+  <img src="https://img.shields.io/badge/Servlets-Jakarta-red" />
+  <img src="https://img.shields.io/badge/MySQL-Database-blue?logo=mysql" />
+  <img src="https://img.shields.io/badge/Bootstrap-5-purple?logo=bootstrap" />
+  <img src="https://img.shields.io/badge/Server-Tomcat%2011-yellow?logo=apachetomcat" />
+</p>
+
 ---
 
-## Overview
+## About the Project
 
-ServiceFlow is an Enterprise IT Service Management System developed to manage IT support requests, track issues, and organize communication between employees and IT support teams.
+**ServiceFlow** is an Enterprise IT Service Management System designed to manage IT support requests, track technical issues, and streamline communication between employees and IT support teams.
 
 The application provides a centralized platform where employees can raise support tickets, support agents can handle assigned issues, team leads can manage ticket assignments, and administrators can manage users and monitor tickets.
 
-The project is built using Java Servlets, JSP, JDBC, and MySQL, following a layered application architecture.
+The project is developed using Java Servlets, JSP, JDBC, and MySQL, following a layered architecture to separate presentation, business logic, and database operations.
 
-## Key Features
+## Application Screenshots
+
+### Login Page
+
+![ServiceFlow Login](screenshots/login.png)
+
+### Dashboard
+
+![ServiceFlow Dashboard](screenshots/dashboard.png)
+
+### User Management
+
+![Manage Users](screenshots/users.png)
+
+### Add User
+
+![Add User](screenshots/add-user.png)
+
+### Edit User
+
+![Edit User](screenshots/edit-user.png)
+
+### Ticket Management
+
+![Manage Tickets](screenshots/tickets.png)
+
+### Ticket Details
+
+![Ticket Details](screenshots/ticket-details.png)
+
+### Assign and Reassign Tickets
+
+![Assign Ticket](screenshots/assign-ticket.png)
+
+### Ticket Comments
+
+![Ticket Comments](screenshots/ticket-comments.png)
+
+### Ticket History
+
+![Ticket History](screenshots/ticket-history.png)
+
+> Add your actual application screenshots to the `screenshots` folder using the filenames shown above.
+
+---
+
+## Features
 
 ### User Management
 - Create and manage user accounts
 - Role-based user access
-- Assign users to teams
+- Assign users to support teams
 - Edit user information
 - Activate and deactivate accounts
 - Secure password storage using BCrypt hashing
@@ -38,17 +93,17 @@ The project is built using Java Servlets, JSP, JDBC, and MySQL, following a laye
 
 ### Ticket Workflow
 - Manage ticket status transitions
-- Track tickets throughout their lifecycle
+- Track ticket progress
 - Support waiting-for-employee status
 - Resolve and close tickets
 - Reopen previously resolved or closed tickets
-- Maintain a record of ticket status changes
+- Maintain ticket status change history
 
 ### Ticket Collaboration
 - Add comments to tickets
 - View ticket conversations
 - Track ticket updates
-- Maintain ticket history and activity records
+- Maintain ticket activity records
 
 ### Dashboard
 - View total users
@@ -63,14 +118,18 @@ The project is built using Java Servlets, JSP, JDBC, and MySQL, following a laye
 - Ticket-level access validation
 - BCrypt password verification
 
+---
+
 ## User Roles
 
 | Role | Responsibilities |
 |---|---|
 | Employee | Create support tickets, view personal tickets, and add comments |
 | Support Agent | Handle assigned tickets, update ticket status, and communicate through comments |
-| Team Lead | Monitor team tickets, assign and reassign agents, and manage team ticket workflows |
+| Team Lead | Monitor team tickets, assign and reassign support agents, and manage ticket workflows |
 | Admin | Manage users, monitor tickets, and perform administrative operations |
+
+---
 
 ## Ticket Lifecycle
 
@@ -85,22 +144,24 @@ ASSIGNED
  v
 IN_PROGRESS
  |
- +--------------------+
- |                    |
- v                    v
-WAITING_FOR_EMPLOYEE  RESOLVED
- |                    |
- v                    v
-IN_PROGRESS           CLOSED
- |                    |
- v                    v
-RESOLVED             REOPENED
- |                    |
- v                    v
-CLOSED               IN_PROGRESS
+ +--------------------------+
+ |                          |
+ v                          v
+WAITING_FOR_EMPLOYEE      RESOLVED
+ |                          |
+ v                          v
+IN_PROGRESS                CLOSED
+ |                          |
+ v                          v
+RESOLVED                   REOPENED
+ |                          |
+ v                          v
+CLOSED                     IN_PROGRESS
 ```
 
-The system validates status transitions to prevent invalid ticket workflow changes.
+The application validates status transitions to prevent invalid workflow changes.
+
+---
 
 ## Technology Stack
 
@@ -120,27 +181,29 @@ The system validates status transitions to prevent invalid ticket workflow chang
 | Git | Version control |
 | GitHub | Source code hosting |
 
+---
+
 ## Application Architecture
 
 ServiceFlow follows a layered architecture.
 
 ```text
-          User Browser
-               |
-               v
-        JSP Presentation
-               |
-               v
-      Servlet Controller
-               |
-               v
-        DAO Data Layer
-               |
-               v
-             JDBC
-               |
-               v
-        MySQL Database
+                 User Browser
+                      |
+                      v
+              JSP Presentation
+                      |
+                      v
+             Servlet Controllers
+                      |
+                      v
+                  DAO Layer
+                      |
+                      v
+                    JDBC
+                      |
+                      v
+               MySQL Database
 ```
 
 ### Architecture Components
@@ -159,11 +222,13 @@ Encapsulates database operations and separates SQL logic from controller code.
 
 **JDBC Layer**
 
-Provides connectivity between Java application code and the MySQL database.
+Provides connectivity between the Java application and MySQL database.
 
 **Database Layer**
 
-Stores users, roles, teams, tickets, assignments, comments, and ticket history.
+Stores users, roles, teams, tickets, assignments, comments, and history.
+
+---
 
 ## Project Structure
 
@@ -173,47 +238,12 @@ ServiceFlow-Enterprise-ITSM/
 ├── src/
 │   └── main/
 │       ├── java/
-│       │   └── com/
-│       │       └── serviceflow/
-│       │           ├── Controller/
-│       │           │   ├── LoginServlet.java
-│       │           │   ├── LogoutServlet.java
-│       │           │   ├── AuthFilter.java
-│       │           │   ├── RoleFilter.java
-│       │           │   ├── UserListServlet.java
-│       │           │   ├── AddUserServlet.java
-│       │           │   ├── EditUserServlet.java
-│       │           │   ├── UpdateUserServlet.java
-│       │           │   ├── DeleteUserServlet.java
-│       │           │   ├── ChangeUserStatusServlet.java
-│       │           │   ├── DashboardServlet.java
-│       │           │   ├── TicketListServlet.java
-│       │           │   ├── TicketDetailsServlet.java
-│       │           │   ├── AssignTicketServlet.java
-│       │           │   ├── SaveTicketAssignmentServlet.java
-│       │           │   ├── UpdateTicketStatusServlet.java
-│       │           │   ├── TicketCommentsServlet.java
-│       │           │   ├── AddCommentServlet.java
-│       │           │   └── TicketHistoryServlet.java
-│       │           │
-│       │           ├── dao/
-│       │           │   ├── UserDAO.java
-│       │           │   ├── DashboardDAO.java
-│       │           │   ├── TicketDAO.java
-│       │           │   ├── TicketAccessDAO.java
-│       │           │   ├── TicketAssignmentDAO.java
-│       │           │   ├── TicketStatusDAO.java
-│       │           │   ├── TicketCommentDAO.java
-│       │           │   └── TicketHistoryDAO.java
-│       │           │
-│       │           ├── modal/
-│       │           │   ├── User.java
-│       │           │   ├── Ticket.java
-│       │           │   ├── TicketComment.java
-│       │           │   └── TicketHistory.java
-│       │           │
-│       │           └── util/
-│       │               └── DBConnection.java
+│       │   └── com/serviceflow/
+│       │       ├── Controller/
+│       │       ├── dao/
+│       │       ├── modal/
+│       │       ├── util/
+│       │       └── test/
 │       │
 │       └── webapp/
 │           ├── WEB-INF/
@@ -231,10 +261,25 @@ ServiceFlow-Enterprise-ITSM/
 │           ├── ticketComments.jsp
 │           └── ticketHistory.jsp
 │
+├── screenshots/
+│   ├── login.png
+│   ├── dashboard.png
+│   ├── users.png
+│   ├── add-user.png
+│   ├── edit-user.png
+│   ├── tickets.png
+│   ├── ticket-details.png
+│   ├── assign-ticket.png
+│   ├── ticket-comments.png
+│   └── ticket-history.png
+│
 ├── .classpath
 ├── .project
+├── LICENSE
 └── README.md
 ```
+
+---
 
 ## Database Design
 
@@ -254,7 +299,9 @@ The application uses a relational MySQL database named:
 | tickets | Stores IT support ticket information |
 | ticket_assignments | Tracks ticket assignments and reassignments |
 | ticket_comments | Stores ticket conversations |
-| ticket_history | Tracks ticket status changes and activity |
+| ticket_history | Tracks ticket status changes and activities |
+
+---
 
 ## Installation and Setup
 
@@ -268,13 +315,13 @@ Install the following software:
 - MySQL Server
 - MySQL Connector/J
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Shravank9/ServiceFlow-Enterprise-ITSM.git
 ```
 
-### Step 2: Import into Eclipse
+### 2. Import into Eclipse
 
 1. Open Eclipse IDE.
 2. Select File → Import.
@@ -282,7 +329,7 @@ git clone https://github.com/Shravank9/ServiceFlow-Enterprise-ITSM.git
 4. Select the cloned ServiceFlow project directory.
 5. Finish the import.
 
-### Step 3: Configure MySQL Database
+### 3. Configure MySQL Database
 
 Create the database:
 
@@ -292,9 +339,7 @@ CREATE DATABASE serviceflow_db;
 
 Import or execute the database schema and required initial data.
 
-Make sure the required tables and relationships are created before running the application.
-
-### Step 4: Configure Database Connection
+### 4. Configure Database Connection
 
 Open:
 
@@ -308,7 +353,7 @@ Configure your local MySQL connection details:
 
 Do not commit personal database credentials to GitHub.
 
-### Step 5: Configure Apache Tomcat
+### 5. Configure Apache Tomcat
 
 1. Add Apache Tomcat 11 to Eclipse.
 2. Configure the project to use Tomcat.
@@ -316,7 +361,7 @@ Do not commit personal database credentials to GitHub.
 4. Ensure MySQL Connector/J and BCrypt dependencies are available.
 5. Add the project to the Tomcat server.
 
-### Step 6: Run the Application
+### 6. Run the Application
 
 Start the Tomcat server from Eclipse.
 
@@ -328,6 +373,8 @@ http://localhost:8081/ServiceFlow_Enterprise_IT_Service_Management_System/
 
 The port and context path may differ depending on your local server configuration.
 
+---
+
 ## Security Features
 
 - BCrypt-based password hashing and verification
@@ -337,6 +384,8 @@ The port and context path may differ depending on your local server configuratio
 - PreparedStatement-based database operations
 - Controlled ticket status transitions
 - Transaction-based ticket assignment and status updates
+
+---
 
 ## Learning Outcomes
 
@@ -354,6 +403,8 @@ This project demonstrates practical implementation of:
 - Application-level validation
 - Enterprise-style workflow management
 
+---
+
 ## Future Enhancements
 
 - Email notifications for ticket updates
@@ -365,12 +416,17 @@ This project demonstrates practical implementation of:
 - Migration to Spring Boot
 - Automated testing
 
+---
+
 ## Repository
 
 GitHub:
 
 [ServiceFlow – Enterprise ITSM](https://github.com/Shravank9/ServiceFlow-Enterprise-ITSM)
 
+---
+
 ## Author
 
 Developed as a Java Full Stack Development project to demonstrate enterprise-style IT support ticket management using Java web technologies.
+
